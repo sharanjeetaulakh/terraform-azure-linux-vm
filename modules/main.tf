@@ -6,7 +6,7 @@ resource "azurerm_linux_virtual_machine" "linux_vm" {
   size                = each.value.size
 
   admin_username                  = each.value.admin_username
-  admin_password                  = each.value.admin_password
+admin_password = var.admin_password_linux
   disable_password_authentication = false
 
 network_interface_ids = [
