@@ -9,10 +9,9 @@ resource "azurerm_linux_virtual_machine" "linux_vm" {
   admin_password                  = each.value.admin_password
   disable_password_authentication = false
 
-  network_interface_ids = [
-    data.azurerm_network_interface.nic[each.key].id
-  ]
-
+ network_interface_ids = [
+  data.azurerm_network_interface.nic[each.key].id
+]
   os_disk {
     caching              = each.value.caching
     storage_account_type = each.value.storage_account_type
