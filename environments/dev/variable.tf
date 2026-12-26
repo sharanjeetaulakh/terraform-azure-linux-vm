@@ -1,7 +1,10 @@
-variable "vms-linux" {}
+variable "vms_linux" {
+  description = "Linux virtual machine configurations"
+  type        = any
+}
 
 variable "admin_password_linux" {
-  description = "Administrator password for Linux virtual machines"
+  description = "Linux VM administrator password"
   type        = string
   sensitive   = true
 }
