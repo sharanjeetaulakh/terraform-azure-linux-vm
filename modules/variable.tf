@@ -1,4 +1,3 @@
-
 variable "vms_linux" {
   description = "Linux virtual machine configurations"
   type        = any

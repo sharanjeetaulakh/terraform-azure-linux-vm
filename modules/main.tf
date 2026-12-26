@@ -9,9 +9,8 @@ resource "azurerm_linux_virtual_machine" "linux_vm" {
   admin_username      = each.value.admin_username
 
   network_interface_ids = [
-    each.value.nic_id
-  ]
-
+  data.azurerm_network_interface.nic[each.key].id
+]
   admin_password                  = var.admin_password_linux
   disable_password_authentication = false
 
