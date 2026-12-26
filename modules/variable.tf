@@ -1,8 +1,11 @@
+
 variable "vms_linux" {
-  type = any
+  description = "Linux virtual machine configurations"
+  type        = any
 }
 
 variable "admin_password_linux" {
-  type      = string
-  sensitive = true
+  description = "Linux VM administrator password"
+  type        = string
+  sensitive   = true
 }

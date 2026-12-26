@@ -1,32 +1,29 @@
+
 resource "azurerm_linux_virtual_machine" "linux_vm" {
-for_each = var.vms_linux
+  for_each = var.vms_linux
+
   name                = each.value.name
   resource_group_name = each.value.resource_group_name
   location            = each.value.location
   size                = each.value.size
+  admin_username      = each.value.admin_username
 
-  admin_username                  = each.value.admin_username
-admin_password = var.admin_password_linux
+  network_interface_ids = [
+    each.value.nic_id
+  ]
+
+  admin_password                  = var.admin_password_linux
   disable_password_authentication = false
 
-network_interface_ids = [
-  each.value.nic_id
-]
   os_disk {
-    caching              = each.value.caching
-    storage_account_type = each.value.storage_account_type
+    caching              = each.value.os_disk.caching
+    storage_account_type = each.value.os_disk.storage_account_type
   }
 
   source_image_reference {
-    publisher = each.value.publisher
-    offer     = each.value.offer
-    sku       = each.value.sku
-    version   = each.value.version
-  }
-
-  tags = {
-    Environment = "Preprod"
-    ManagedBy   = "Terraform"
-    Project     = "Studio"
+    publisher = each.value.source_image_reference.publisher
+    offer     = each.value.source_image_reference.offer
+    sku       = each.value.source_image_reference.sku
+    version   = each.value.source_image_reference.version
   }
 }
